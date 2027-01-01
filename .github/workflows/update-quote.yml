@@ -39,13 +39,34 @@ jobs:
           python gen_quote_web.py
           cp site/index.html index.html
 
-      - name: Commit and push
+      - name: Checkout root Pages repo
+        uses: actions/checkout@v4
+        with:
+          repository: hyphone114/hyphone114.github.io
+          token: ${{ secrets.DEPLOY_TOKEN }}
+          path: root-pages
+
+      - name: Commit and push hongyuan-quote
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add index.html
           if git diff --cached --quiet; then
             echo "No changes to index.html"
+          else
+            git commit -m "Update quote $(TZ=Asia/Shanghai date +'%Y-%m-%d %H:%M')"
+            git push
+          fi
+
+      - name: Sync root GitHub Pages repo
+        run: |
+          cp index.html root-pages/index.html
+          cd root-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          if git diff --cached --quiet; then
+            echo "No changes to root index.html"
           else
             git commit -m "Update quote $(TZ=Asia/Shanghai date +'%Y-%m-%d %H:%M')"
             git push
