@@ -4,7 +4,7 @@ import json
 import os
 import re
 import sys
-from datetime import date
+from datetime import datetime, timedelta, timezone
 from html import escape
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -12,7 +12,7 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CACHE_FILE = os.path.join(ROOT, "quote_cache.json")
 OUT = os.path.join(ROOT, "site", "index.html")
-QUOTE_DATE = date.today().strftime("%Y-%m-%d")
+QUOTE_DATE = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d")
 DEFAULT_MARKUP = 100
 MARKUP_BY_SECTION = {"苹果电脑": 300, "华为/荣耀电脑": 200}
 
